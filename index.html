@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>링크톡 알림장</title>
+<script>
+/* LinkTalk 데일리 알림장 짧은 링크 (/n/).
+   카톡에서 받은 짧은 주소를 담당 강사의 알림장 포털(/exec?id=토큰)로 바로 연결한다.
+   이 파일은 공개 페이지이므로 학생 이름·토큰 목록은 싣지 않는다. 강사 포털 6개 주소만 둔다.
+   사용: /n/?g=토큰   (/n/?m=토큰, ?e=, ?j=, ?f=, ?o=)  날짜 지정: &date=YYYY-MM-DD */
+(function () {
+  "use strict";
+  var PORTAL = {
+    m: "https://script.google.com/macros/s/AKfycbz40mIKr5v8aJpwBefGaidk4xrnWroB3H3xCthTVY0pynn6GcvTUC_VUMHtcuG0Ijt-4Q/exec", /* T. MO */
+    e: "https://script.google.com/macros/s/AKfycbwTJ9RlRiuI2PJGrjIW0XjqKmdq4NaAVfeOVWKSjRmyOWtIVKijXUJPU4TQxNnsQ0ybQQ/exec", /* T. ELI */
+    g: "https://script.google.com/macros/s/AKfycbxVSnahepK6A5__kMsoOnkbJorz2GD7ktGsMZpD-goUeBJv_E8_itkFs7gz5Ltj4I7-jg/exec", /* T. Grace */
+    j: "https://script.google.com/macros/s/AKfycbyMm4Mwr0ysDJ5mxuXmYXDYcrCD-Z4uYOP1hEXkrU2Sy3-fhl7lk84eICReOnmrwWDo/exec", /* T. Jhoan */
+    f: "https://script.google.com/macros/s/AKfycbxCHd2exwF2uizgo4fB7Sh1SQbfNhBNHIMwmDqcYg-_O4tdFDCIcdK2R1ztrxHr-xuq/exec", /* T. FEL */
+    o: "https://script.google.com/macros/s/AKfycby3PVz0bS4dBpFpNiTKa6VHDpIBa4cVeODUpnTvNSgdElxAYZlKufuwcdLQm5CxJQbQ/exec"  /* T. Joli */
+  };
+  var ORDER = ["m", "e", "g", "j", "f", "o"];
+  var target = null;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var date = (params.get("date") || "").trim();
+    for (var i = 0; i < ORDER.length; i++) {
+      var key = ORDER[i];
+      var token = (params.get(key) || "").trim();
+      if (!token) continue;
+      if (/^[A-Za-z0-9_-]{8,64}$/.test(token)) {
+        target = PORTAL[key] + "?id=" + encodeURIComponent(token);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date)) target += "&date=" + encodeURIComponent(date);
+      }
+      break;
+    }
+  } catch (err) { target = null; }
+  if (target) {
+    window.location.replace(target);
+  } else {
+    document.documentElement.className = "show";
+  }
+})();
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    visibility: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: #F8FAFC;
+    color: #334155;
+  }
+  html.show body { visibility: visible; }
+  main {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 56px 24px;
+    text-align: center;
+  }
+  .lock { font-size: 46px; line-height: 1; }
+  h1 { font-size: 20px; margin: 16px 0 10px; color: #0F172A; }
+  p { font-size: 15px; line-height: 1.7; margin: 0; color: #475569; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0B0C12; color: #CBD5E1; }
+    h1 { color: #F1F5F9; }
+    p { color: #94A3B8; }
+  }
+</style>
+<noscript><style>body { visibility: visible !important; }</style></noscript>
+</head>
+<body>
+  <main>
+    <div class="lock" aria-hidden="true">🔒</div>
+    <h1>링크를 확인해 주세요</h1>
+    <p>알림장 주소가 올바르지 않습니다.<br>링크톡에서 받은 링크를 그대로 눌러 주세요.</p>
+  </main>
+</body>
+</html>
