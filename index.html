@@ -38,7 +38,21 @@
     }
   } catch (err) { target = null; }
   if (target) {
-    window.location.replace(target);
+    /* 로딩 안내를 한 프레임 이상 그린 뒤 이동한다 (카톡 인앱에서 빈 화면 방지) */
+    var leaving = false;
+    var go = function () {
+      if (leaving) return;
+      leaving = true;
+      window.location.replace(target);
+    };
+    setTimeout(go, 800); /* 백그라운드 탭 등으로 rAF가 멈춰도 이동하도록 안전장치 */
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { setTimeout(go, 150); });
+      });
+    } else {
+      setTimeout(go, 150);
+    }
   } else {
     document.documentElement.className = "show";
   }
@@ -47,33 +61,63 @@
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
     margin: 0;
-    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     background: #F8FAFC;
     color: #334155;
   }
-  html.show body { visibility: visible; }
   main {
+    width: 100%;
     max-width: 420px;
     margin: 0 auto;
-    padding: 56px 24px;
+    padding: 40px 24px;
     text-align: center;
+  }
+  #invalid { display: none; }
+  html.show #loading { display: none; }
+  html.show #invalid { display: block; }
+  .spinner {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 24px;
+    border: 5px solid #DBEAFE;
+    border-top-color: #2563EB;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .msg {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #1E293B;
+    word-break: keep-all;
   }
   .lock { font-size: 46px; line-height: 1; }
   h1 { font-size: 20px; margin: 16px 0 10px; color: #0F172A; }
-  p { font-size: 15px; line-height: 1.7; margin: 0; color: #475569; }
+  #invalid p { font-size: 15px; line-height: 1.7; margin: 0; color: #475569; }
   @media (prefers-color-scheme: dark) {
     body { background: #0B0C12; color: #CBD5E1; }
+    .spinner { border-color: #1E293B; border-top-color: #60A5FA; }
+    .msg { color: #E2E8F0; }
     h1 { color: #F1F5F9; }
-    p { color: #94A3B8; }
+    #invalid p { color: #94A3B8; }
   }
 </style>
-<noscript><style>body { visibility: visible !important; }</style></noscript>
+<noscript><style>html.show #loading, #loading { display: none !important; } html.show #invalid, #invalid { display: block !important; }</style></noscript>
 </head>
 <body>
-  <main>
+  <main id="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="msg">링크톡 알림장을 불러오는 중이에요.<br>잠시만 기다려 주세요!</p>
+  </main>
+  <main id="invalid">
     <div class="lock" aria-hidden="true">🔒</div>
     <h1>링크를 확인해 주세요</h1>
     <p>알림장 주소가 올바르지 않습니다.<br>링크톡에서 받은 링크를 그대로 눌러 주세요.</p>
