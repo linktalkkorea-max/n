@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#14264a">
+<title>링크톡 2027년 1월 운영 변경 안내</title>
+<style>
+  :root {
+    --navy: #14264a;
+    --navy-soft: #1f3763;
+    --orange: #f47a20;
+    --orange-dark: #d9630d;
+    --orange-tint: #fff1e6;
+    --bg: #f2f5fa;
+    --card: #ffffff;
+    --text: #1c2434;
+    --muted: #5b6780;
+    --line: #dde3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    min-height: 100vh;
+    word-break: keep-all;
+  }
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .brand span { color: var(--orange); }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #cfd9ee;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  main {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 20px 16px 36px;
+  }
+  h1 {
+    margin: 4px 0 6px;
+    font-size: clamp(21px, 5.8vw, 26px);
+    line-height: 1.3;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 6px 20px rgba(20, 38, 74, 0.08);
+  }
+  .card video {
+    display: block;
+  }
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 4px 2px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .hint .dot {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .summary {
+    margin-top: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 16px 8px;
+    box-shadow: 0 4px 14px rgba(20, 38, 74, 0.06);
+  }
+  .summary h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .summary h2::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--orange);
+  }
+  ol.points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ol.points li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  ol.points li:first-child { border-top: 0; padding-top: 2px; }
+  .num {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--orange-tint);
+    color: var(--orange-dark);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pt { min-width: 0; }
+  .pt strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .pt span {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .download {
+    margin: 16px 4px 0;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .download a {
+    color: var(--orange-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .download a:active { color: var(--navy); }
+  footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 420px) {
+    .topbar { padding: 12px 14px; }
+    main { padding: 16px 12px 28px; }
+    .card { padding: 8px; border-radius: 16px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Link<span>Talk</span></div>
+    <div class="tag">2027 안내</div>
+  </header>
+
+  <main>
+    <h1>링크톡 2027년 1월 운영 변경 안내</h1>
+    <p class="subtitle">1분 28초 · 2027년 1월 1일 적용</p>
+
+    <div class="card">
+      <video controls playsinline preload="metadata" style="width:100%; aspect-ratio:9/16; border-radius:14px; background:#000;" aria-label="링크톡 2027년 1월 운영 변경 안내 영상">
+        <source src="./linktalk-2027-guide-v4.mp4" type="video/mp4">
+        이 브라우저에서는 영상을 재생할 수 없습니다. 아래 링크로 파일을 저장해 주세요.
+      </video>
+      <p class="hint"><span class="dot" aria-hidden="true"></span>재생 버튼을 누르면 바로 시청하실 수 있어요.</p>
+    </div>
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">안내 요약</h2>
+      <ol class="points">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div class="pt"><strong>수업 녹화 방식 변경</strong><span>팀즈·줌 병행 유지, 사이클당 2회 요청</span></div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div class="pt"><strong>무료 사전 이월·취소</strong><span>횟수 무관 사이클당 최대 2회 통일</span></div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div class="pt"><strong>장기 휴강 유지비 기준</strong><span>5영업일 초과~8주 회차당 1,500원, 3개월 보너스 소멸</span></div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">4</span>
+          <div class="pt"><strong>알림장 줌·팀즈 원터치 입장</strong></div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">5</span>
+          <div class="pt"><strong>학습 내용·월간 리포트·홈 화면 추가</strong></div>
+        </li>
+      </ol>
+    </section>
+
+    <p class="download"><a href="./linktalk-2027-guide-v4.mp4" download="링크톡_2027년_1월_운영_변경_안내.mp4">영상이 잘 안 열리시나요? 파일로 저장하기</a></p>
+
+    <footer>링크톡 LinkTalk</footer>
+  </main>
+</body>
+</html>
