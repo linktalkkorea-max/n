@@ -189,6 +189,217 @@
     color: var(--muted);
     text-align: center;
   }
+  /* T. FEL 1~2월 겨울방학 오전 특강 하이라이트 */
+  .fel {
+    position: relative;
+    margin-top: 18px;
+    padding: 20px 16px 16px;
+    border-radius: 20px;
+    background: linear-gradient(158deg, #3a2268 0%, #563590 58%, #744fa0 100%);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(58, 34, 104, 0.26);
+    overflow: hidden;
+  }
+  .fel::before {
+    content: "";
+    position: absolute;
+    right: -66px;
+    top: -66px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  .fel > * { position: relative; }
+  .fel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fel-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #e45b41;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .fel-left {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f6c54a;
+    white-space: nowrap;
+  }
+  .fel-kicker {
+    margin: 13px 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #d9ccf2;
+    line-height: 1.4;
+  }
+  .fel h2 {
+    margin: 0 0 12px;
+    font-size: clamp(23px, 6.4vw, 27px);
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .fel h2 em {
+    font-style: normal;
+    color: #f6c54a;
+  }
+  .fel-teacher {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .fel-teacher img {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    border: 2.5px solid #f6c54a;
+    object-fit: cover;
+    display: block;
+  }
+  .fel-t-info { min-width: 0; }
+  .fel-t-info strong {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .fel-t-info em {
+    font-style: normal;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f6c54a;
+    color: #35205e;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .fel-t-info span {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: #d9ccf2;
+    line-height: 1.4;
+  }
+  .fel-list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 2px 0;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .fel-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .fel-list li:first-child { border-top: 0; }
+  .fel-list li::before {
+    content: "✓";
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #f1eafb;
+    color: #744fa0;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 20px;
+    text-align: center;
+  }
+  .fel-list b {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1f2a4a;
+    line-height: 1.4;
+  }
+  .fel-list span {
+    display: block;
+    margin-top: 1px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .fel-cta {
+    margin: 0 0 14px;
+    padding: 12px 12px;
+    border-radius: 14px;
+    background: #e45b41;
+    text-align: center;
+  }
+  .fel-cta strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.35;
+  }
+  .fel-cta span {
+    display: block;
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: #ffe6dc;
+    line-height: 1.4;
+  }
+  .fel-poster-hint {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #e9defa;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fel-poster-hint::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 4px;
+    height: 13px;
+    border-radius: 2px;
+    background: #f6c54a;
+  }
+  .fel-poster {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.38);
+    background: #fff;
+    box-shadow: 0 8px 18px rgba(20, 10, 45, 0.28);
+  }
+  .fel-poster img { display: block; width: 100%; height: auto; }
+  .fel-poster:active { opacity: 0.92; }
+  .fel-note {
+    margin: 9px 2px 0;
+    font-size: 11.5px;
+    color: #cdbdea;
+    line-height: 1.45;
+  }
   @media (max-width: 420px) {
     .topbar { padding: 12px 14px; }
     main { padding: 16px 12px 28px; }
@@ -204,15 +415,50 @@
 
   <main>
     <h1>링크톡 2027년 1월 운영 변경 안내</h1>
-    <p class="subtitle">1분 28초 · 2027년 1월 1일 적용</p>
+    <p class="subtitle">1분 38초 · 2027년 1월 1일 적용</p>
 
     <div class="card">
       <video controls playsinline preload="metadata" style="width:100%; aspect-ratio:9/16; border-radius:14px; background:#000;" aria-label="링크톡 2027년 1월 운영 변경 안내 영상">
-        <source src="./linktalk-2027-guide-v4.mp4" type="video/mp4">
+        <source src="./linktalk-2027-guide-v5.mp4?v=5" type="video/mp4">
         이 브라우저에서는 영상을 재생할 수 없습니다. 아래 링크로 파일을 저장해 주세요.
       </video>
       <p class="hint"><span class="dot" aria-hidden="true"></span>재생 버튼을 누르면 바로 시청하실 수 있어요.</p>
     </div>
+
+    <section class="fel" id="fel-special" aria-labelledby="fel-title">
+      <div class="fel-top">
+        <span class="fel-badge">SPECIAL · 기존 재학생 한정</span>
+        <span class="fel-left">선착순 27칸</span>
+      </div>
+      <p class="fel-kicker">2027년 1~2월 겨울방학 한정 · 기존 재학생 추가수업 전용</p>
+      <h2 id="fel-title">방학 때만 열리는<br><em>T. FEL 오전 특강!</em></h2>
+
+      <div class="fel-teacher">
+        <img src="./fel-teacher.png" alt="T. FEL 선생님" width="56" height="56" loading="lazy">
+        <div class="fel-t-info">
+          <strong>T. FEL <em>링크톡 매니저 선생님</em></strong>
+          <span>초등교육학사 · 긍정적·인내심 있는 매니저 코칭</span>
+        </div>
+      </div>
+
+      <ul class="fel-list">
+        <li><div><b>12회 99,000원</b><span>12회 / 24회 / 36회 선택 신청</span></div></li>
+        <li><div><b>고정 시간 스트레스 Zero!</b><span>여행·학원 일정에 맞춰 원하는 날짜 자유 선택</span></div></li>
+        <li><div><b>하루 최대 2연강 집중 OK!</b><span>단기간 집중 · 짧은 방학에 몰아듣기</span></div></li>
+        <li><div><b>오전 특강 27칸 한정</b><span>월·금 8:30~11:00 / 화 8:00~11:00 / 수·목 9:30~11:00 (KST)</span></div></li>
+      </ul>
+
+      <div class="fel-cta">
+        <strong>정규 타임 전석 마감 · 선착순 27칸</strong>
+        <span>링크톡 카카오톡 채널로 희망 날짜·시간 남기기</span>
+      </div>
+
+      <p class="fel-poster-hint">상세 시간표·신청 방법 — 안내장 눌러서 크게 보기</p>
+      <a class="fel-poster" href="./fel-morning-special.png" target="_blank" rel="noopener" aria-label="T. FEL 오전 특강 안내장 원본 크기로 보기">
+        <img src="./fel-morning-special.png" alt="T. FEL 1~2월 겨울방학 오전 특강 안내장 — 12회 99,000원, 신청 가능 오전 시간표 27칸, 카카오톡 채널 신청 방법" width="1080" height="2141" loading="lazy">
+      </a>
+      <p class="fel-note">※ 영상 마지막 10초에도 T. FEL 오전 특강 안내가 이어집니다. 자세한 시간표와 신청 방법은 위 안내장에서 확인하세요.</p>
+    </section>
 
     <section class="summary" aria-labelledby="summary-title">
       <h2 id="summary-title">안내 요약</h2>
@@ -240,7 +486,7 @@
       </ol>
     </section>
 
-    <p class="download"><a href="./linktalk-2027-guide-v4.mp4" download="링크톡_2027년_1월_운영_변경_안내.mp4">영상이 잘 안 열리시나요? 파일로 저장하기</a></p>
+    <p class="download"><a href="./linktalk-2027-guide-v5.mp4" download="링크톡_2027년_1월_운영_변경_안내.mp4">영상이 잘 안 열리시나요? 파일로 저장하기</a></p>
 
     <footer>링크톡 LinkTalk</footer>
   </main>
