@@ -9,8 +9,8 @@
 <script>
 /* LinkTalk 데일리 알림장 짧은 링크 (/n/).
    카톡에서 받은 짧은 주소를 담당 강사의 알림장 포털(/exec?id=토큰)로 바로 연결한다.
-   이 파일은 공개 페이지이므로 학생 이름·토큰 목록은 싣지 않는다. 강사 포털 7개 주소만 둔다.
-   사용: /n/?g=토큰   (/n/?m=토큰, ?e=, ?j=, ?f=, ?o=, ?v=)  날짜 지정: &date=YYYY-MM-DD */
+   이 파일은 공개 페이지이므로 학생 이름·토큰 목록은 싣지 않는다. 강사 포털 6개 주소만 둔다.
+   사용: /n/?g=토큰   (/n/?m=토큰, ?e=, ?j=, ?f=, ?o=)  날짜 지정: &date=YYYY-MM-DD */
 (function () {
   "use strict";
   var PORTAL = {
@@ -19,10 +19,9 @@
     g: "https://script.google.com/macros/s/AKfycbxVSnahepK6A5__kMsoOnkbJorz2GD7ktGsMZpD-goUeBJv_E8_itkFs7gz5Ltj4I7-jg/exec", /* T. Grace */
     j: "https://script.google.com/macros/s/AKfycbyMm4Mwr0ysDJ5mxuXmYXDYcrCD-Z4uYOP1hEXkrU2Sy3-fhl7lk84eICReOnmrwWDo/exec", /* T. Jhoan */
     f: "https://script.google.com/macros/s/AKfycbxCHd2exwF2uizgo4fB7Sh1SQbfNhBNHIMwmDqcYg-_O4tdFDCIcdK2R1ztrxHr-xuq/exec", /* T. FEL */
-    o: "https://script.google.com/macros/s/AKfycby3PVz0bS4dBpFpNiTKa6VHDpIBa4cVeODUpnTvNSgdElxAYZlKufuwcdLQm5CxJQbQ/exec", /* T. Joli */
-    v: "https://script.google.com/macros/s/AKfycbxuMdbee-4Y5bOZutp8TJf8p9hKI2z9R_gkSoZgzAR-emqNLUN59K5SLQ0N3x2Hkjttxg/exec"  /* T. Val */
+    o: "https://script.google.com/macros/s/AKfycby3PVz0bS4dBpFpNiTKa6VHDpIBa4cVeODUpnTvNSgdElxAYZlKufuwcdLQm5CxJQbQ/exec"  /* T. Joli */
   };
-  var ORDER = ["m", "e", "g", "j", "f", "o", "v"];
+  var ORDER = ["m", "e", "g", "j", "f", "o"];
   var target = null;
   try {
     var params = new URLSearchParams(window.location.search);
